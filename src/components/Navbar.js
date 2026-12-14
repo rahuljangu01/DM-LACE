@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight, Sparkles, Quote } from 'lucide-react';
+import { Menu, X, ArrowRight, Quote } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -87,7 +87,7 @@ const Navbar = () => {
                       className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
                         location.pathname === link.path 
                           ? 'text-[#C5A059]' 
-                          : 'text-gray-400'
+                          : 'text-gray-200'
                       }`}
                       animate={{
                         color: hoveredLink === link.name ? '#ffffff' : undefined
@@ -150,6 +150,7 @@ const Navbar = () => {
               {/* Animated mobile toggle button */}
               <motion.button 
                 whileTap={{ scale: 0.9 }}
+                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 className="lg:hidden relative flex items-center justify-center w-10 h-10 bg-white/10 rounded-xl border border-white/20 overflow-hidden"
                 onClick={() => setIsOpen(!isOpen)}
               >
@@ -185,7 +186,7 @@ const Navbar = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-black/80 backdrop-blur-lg z-[150] lg:hidden"
+              className="fixed inset-0 bg-black/80 backdrop-blur-lg z-[240] lg:hidden"
               onClick={() => setIsOpen(false)}
             />
             
@@ -194,7 +195,7 @@ const Navbar = () => {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '100%', opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-[#0A0A0A]/95 backdrop-blur-2xl border-l border-white/10 z-[160] lg:hidden"
+              className="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-[#0A0A0A]/98 backdrop-blur-2xl border-l border-white/10 z-[250] lg:hidden"
             >
               <div className="flex flex-col h-full p-6">
                 <div className="flex justify-between items-center mb-10">

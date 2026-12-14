@@ -1,12 +1,10 @@
 import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Zap, Star, Award, ArrowRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async'; 
 
 const About = () => {
-  const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 500], [0, 80]);
   
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
@@ -71,7 +69,7 @@ const About = () => {
             {stats.map((stat, i) => (
               <div key={i} className="text-center">
                 <p className="text-2xl md:text-3xl font-black text-[#C5A059]">{stat.number}</p>
-                <p className="text-[9px] text-gray-600 uppercase tracking-wider mt-1">{stat.label}</p>
+                <p className="text-[10px] text-gray-300 uppercase tracking-wider mt-1">{stat.label}</p>
               </div>
             ))}
           </motion.div>

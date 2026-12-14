@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#030303] text-white pt-12 pb-6 border-t border-white/10">
+    <footer className="bg-[#030303] text-white pt-12 pb-16 border-t border-white/10">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-8">
           <img src="/logo.png" alt="DM Lace" className="h-14 w-auto mx-auto mb-3" />
-          <p className="text-gray-500 text-xs">Premium Lace Manufacturer since 2021</p>
+          <p className="text-gray-400 text-xs">Premium Lace Manufacturer since 2021</p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 mb-8 text-xs uppercase tracking-wider text-gray-400">
+        <div className="flex flex-wrap justify-center gap-6 mb-8 text-xs uppercase tracking-wider text-gray-300">
           <Link to="/" className="hover:text-[#C5A059] transition-colors">Home</Link>
           <Link to="/designs" className="hover:text-[#C5A059] transition-colors">Designs</Link>
           <Link to="/about" className="hover:text-[#C5A059] transition-colors">About</Link>
@@ -29,9 +29,9 @@ const Footer = () => {
           </a>
         </div>
 
-        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-3 text-center">
-          <p className="text-gray-600 text-[9px] uppercase tracking-widest">© 2021 DM LACE SURAT. ALL RIGHTS RESERVED.</p>
-          <p className="text-gray-600 text-[9px]">Surat, Gujarat, India</p>
+        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3 text-center">
+          <p className="text-gray-400 text-[10px] uppercase tracking-widest">© 2021–2026 DM LACE SURAT. ALL RIGHTS RESERVED.</p>
+          <p className="text-gray-400 text-[10px]">Surat, Gujarat, India</p>
         </div>
       </div>
     </footer>

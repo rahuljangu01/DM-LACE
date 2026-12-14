@@ -18,7 +18,11 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 
 // 1. INITIALIZE GOOGLE ANALYTICS (Aapki ID)
-ReactGA.initialize("G-65LG9VVWHB");
+try {
+  ReactGA.initialize("G-65LG9VVWHB");
+} catch (e) {
+  // Ignore GA init errors in restricted environments
+}
 
 // 2. SCROLL TO TOP UTILITY
 const ScrollToTop = () => {
@@ -29,10 +33,10 @@ const ScrollToTop = () => {
   return null;
 };
 
-// 3. CONDITIONAL FOOTER LOGIC (Sirf Contact par dikhega - Home me already embedded hai)
+// 3. CONDITIONAL FOOTER LOGIC (Home me already 3-col footer embedded hai)
 const ConditionalFooter = () => {
   const location = useLocation();
-  const showFooterPaths = ['/contact'];
+  const showFooterPaths = ['/designs', '/about', '/contact'];
   return showFooterPaths.includes(location.pathname) ? <Footer /> : null;
 };
 
@@ -41,15 +45,18 @@ function AppContent() {
   const location = useLocation();
 
   useEffect(() => {
-    // Page view tracking for Google Analytics
-    ReactGA.send({ 
-      hitType: "pageview", 
-      page: location.pathname + location.search 
-    });
+    try {
+      ReactGA.send({ 
+        hitType: "pageview", 
+        page: location.pathname + location.search 
+      });
+    } catch (e) {
+      // Ignore GA tracking errors
+    }
   }, [location]);
 
   return (
-    <div className="bg-[#030303] min-h-screen font-sans selection:bg-[#C5A059] selection:text-black bg-grain relative">
+    <div className="bg-[#070609] min-h-screen font-sans selection:bg-[#D4AF37] selection:text-black bg-grain relative">
       
       {/* Global SEO Meta Tags */}
       <Helmet>
