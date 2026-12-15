@@ -51,8 +51,8 @@ const About = () => {
               Crafting <span className="font-serif italic text-gold-gradient">Couture Laces</span>
             </h1>
             <p className="text-stone-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              We started in Surat with a simple goal: bring boutique-grade precision embroidery and honest
-              craftsmanship to wholesale lace manufacturing.
+              We started in Surat with a clear goal: deliver boutique-grade embroidery precision and
+              transparent wholesale pricing for every fashion label.
             </p>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
@@ -69,7 +69,7 @@ const About = () => {
           </div>
         </section>
 
-        {/* Manufacturing Story */}
+        {/* Manufacturing Story + 4-Image Studio Mosaic */}
         <section className="py-16 md:py-24 px-6">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -111,24 +111,25 @@ const About = () => {
               </div>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="relative aspect-[4/4] overflow-hidden rounded-3xl border border-[#E5DAC8] shadow-xl group"
-            >
-              <img
-                src="/machine.jpg"
-                alt="DM Lace Manufacturing Facility"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#181311]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <p className="text-white text-base font-bold">Our Manufacturing Unit</p>
-                <p className="text-[#E5C76B] text-xs mt-0.5">Plot No. 124, GIDC Pandesara, Surat</p>
+            {/* 4-Photo Factory & Craft Mosaic */}
+            <div className="grid grid-cols-2 gap-3.5">
+              <div className="space-y-3.5">
+                <div className="rounded-3xl overflow-hidden border border-[#E5DAC8] shadow-md aspect-[4/5]">
+                  <img src="/machine.jpg" alt="DM Lace Multi-Head Looms" className="w-full h-full object-cover" />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-[#E5DAC8] shadow-sm aspect-[4/3]">
+                  <img src="/image2.jpg" alt="Zari Thread Detailing" className="w-full h-full object-cover" />
+                </div>
               </div>
-            </motion.div>
+              <div className="space-y-3.5 pt-6">
+                <div className="rounded-2xl overflow-hidden border border-[#E5DAC8] shadow-sm aspect-[4/3]">
+                  <img src="/image3.jpg" alt="Finished Lace Rolls" className="w-full h-full object-cover" />
+                </div>
+                <div className="rounded-3xl overflow-hidden border border-[#E5DAC8] shadow-md aspect-[4/5]">
+                  <img src="/image4.avif" alt="Boutique Trim Finish" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

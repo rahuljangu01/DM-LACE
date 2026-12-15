@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, MessageCircle, MapPin, Phone, Mail, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Send, MessageCircle, MapPin, Phone, Mail, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
 const Contact = () => {
@@ -7,6 +7,7 @@ const Contact = () => {
     name: '',
     company: '',
     category: 'Bridal Zari Borders',
+    quantity: '10–25 Rolls',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -38,9 +39,11 @@ const Contact = () => {
     },
   ];
 
+  const quantityTiers = ['1–5 Sample Rolls', '10–25 Rolls', '25–100 Rolls', '100+ Wholesale Lot', 'Custom Jobwork'];
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    const message = `Name: ${formData.name}\nCompany: ${formData.company || 'N/A'}\nInterest: ${formData.category}\nMessage: ${formData.message}`;
+    const message = `Name: ${formData.name}\nCompany: ${formData.company || 'N/A'}\nCategory: ${formData.category}\nQuantity: ${formData.quantity}\nMessage: ${formData.message}`;
     const waUrl = `https://wa.me/919904630621?text=${encodeURIComponent(message)}`;
     window.open(waUrl, '_blank');
     setSubmitted(true);
@@ -48,6 +51,7 @@ const Contact = () => {
       name: '',
       company: '',
       category: 'Bridal Zari Borders',
+      quantity: '10–25 Rolls',
       message: '',
     });
   };
@@ -103,6 +107,17 @@ const Contact = () => {
                 </a>
               ))}
 
+              <div className="atelier-card rounded-2xl p-5 flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#F3ECE1] text-[#B68932] flex items-center justify-center shrink-0">
+                  <Clock size={19} />
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#B68932]">Factory Timings</p>
+                  <p className="text-sm font-bold text-[#181311] mt-0.5">Mon – Sat: 9:30 AM – 8:00 PM</p>
+                  <p className="text-xs text-[#5E544C] mt-0.5">Same-day dispatch for in-stock rolls</p>
+                </div>
+              </div>
+
               <a
                 href="https://wa.me/919904630621"
                 target="_blank"
@@ -121,7 +136,7 @@ const Contact = () => {
                 Send a <span className="font-serif italic text-[#B68932]">Bulk Enquiry</span>
               </h2>
               <p className="text-xs text-[#5E544C] mb-6">
-                Fill in your details below and we will open WhatsApp with your prepared order note.
+                Fill in your details below and we will open WhatsApp with your structured enquiry.
               </p>
 
               {submitted && (
@@ -179,6 +194,28 @@ const Contact = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                    Estimated Quantity
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {quantityTiers.map((tier) => (
+                      <button
+                        key={tier}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, quantity: tier })}
+                        className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
+                          formData.quantity === tier
+                            ? 'bg-[#181311] text-white border-[#181311]'
+                            : 'bg-[#FAF7F2] text-[#5E544C] border-[#E5DAC8] hover:border-[#B68932]'
+                        }`}
+                      >
+                        {tier}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#181311] mb-1.5">
                     Order Requirements / Message
                   </label>
                   <textarea
@@ -186,7 +223,7 @@ const Contact = () => {
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Mention design codes, quantity (meters/rolls), or custom colors..."
+                    placeholder="Mention design codes, dye colors, or shipping city..."
                     className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none resize-none"
                   />
                 </div>

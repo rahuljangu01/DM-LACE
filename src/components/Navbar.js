@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowRight, Sparkles, Phone } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -30,30 +32,36 @@ const Navbar = () => {
       <nav
         className={`fixed top-0 left-0 w-full z-[200] transition-all duration-300 ${
           scrolled
-            ? 'bg-[#181311]/95 backdrop-blur-md border-b border-[#C5A059]/25 shadow-lg shadow-black/15'
+            ? 'bg-[#181311]/95 backdrop-blur-md border-b border-[#C5A059]/30 shadow-lg shadow-black/20'
             : 'bg-[#181311]/90 backdrop-blur-sm border-b border-white/10'
         }`}
       >
+        {/* Reading Scroll Progress Accent */}
+        <motion.div
+          style={{ scaleX }}
+          className="h-[2px] bg-gradient-to-r from-[#B68932] via-[#FFF1B8] to-[#D4AF37] origin-left"
+        />
+
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex justify-between items-center h-[74px] md:h-[82px]">
+          <div className="flex justify-between items-center h-[72px] md:h-[80px]">
             {/* Brand Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <img
                 src="/logo.png"
                 alt="DM Lace"
-                className="h-12 md:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                className="h-11 md:h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                 draggable={false}
               />
               <div className="hidden sm:block border-l border-white/15 pl-3">
                 <p className="text-white text-sm font-bold tracking-wide leading-tight">DM Lace Surat</p>
-                <p className="text-[#D4AF37] text-[11px] font-medium tracking-wider leading-tight">
+                <p className="text-[#E5C76B] text-[11px] font-medium tracking-wider leading-tight">
                   Since 2021 • GIDC Pandesara
                 </p>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-2 bg-white/5 border border-white/10 p-1.5 rounded-full">
+            <div className="hidden lg:flex items-center gap-1.5 bg-white/5 border border-white/10 p-1.5 rounded-full">
               {navLinks.map((link) => {
                 const active = location.pathname === link.path;
                 return (
@@ -62,7 +70,7 @@ const Navbar = () => {
                     to={link.path}
                     className={`px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all ${
                       active
-                        ? 'bg-[#D4AF37] text-[#181311] shadow-sm font-bold'
+                        ? 'bg-gradient-to-r from-[#D4AF37] to-[#E5C76B] text-[#181311] shadow-sm font-bold'
                         : 'text-stone-200 hover:text-white hover:bg-white/10'
                     }`}
                   >
@@ -76,7 +84,7 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               <a
                 href="tel:+919904630621"
-                className="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-stone-300 hover:text-[#D4AF37] transition-colors mr-1"
+                className="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-stone-300 hover:text-[#E5C76B] transition-colors mr-1"
               >
                 <Phone size={13} className="text-[#D4AF37]" />
                 <span>+91 99046 30621</span>
