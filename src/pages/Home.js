@@ -12,9 +12,6 @@ import {
   Award,
   MessageCircle,
   Phone,
-  CheckCircle2,
-  Ruler,
-  Calculator,
   Quote
 } from 'lucide-react';
 
@@ -27,8 +24,8 @@ const STUDIO_SPECS = [
     img: '/zari2.jpg',
     width: '1.5" to 4.5"',
     base: 'Silk / Velvet / Organza',
-    moq: '10 Rolls (180m)',
-    dispatch: '48 Hours',
+    finish: 'Antique & Pearl Zari',
+    dispatch: 'Made in Surat',
     accentBg: 'from-rose-700 to-red-800',
     tintBg: 'bg-rose-50 border-rose-200',
     badgeText: 'text-rose-700',
@@ -38,11 +35,11 @@ const STUDIO_SPECS = [
     label: 'Cotton Schiffli',
     title: 'Peacock-Soft Eyelet & Scalloped Cotton Lace',
     desc: 'Skin-friendly fine combed cotton trims with crisp Schiffli borework designed for summer kurtis and ethnic suits.',
-    img: '/cotton2.jpg',
+    img: '/cotton.jpg',
     width: '0.75" to 3.5"',
     base: '100% Cambric Cotton',
-    moq: '15 Rolls (270m)',
-    dispatch: '48 Hours',
+    finish: 'Scalloped Eyelet',
+    dispatch: 'Made in Surat',
     accentBg: 'from-emerald-700 to-teal-800',
     tintBg: 'bg-emerald-50 border-emerald-200',
     badgeText: 'text-emerald-700',
@@ -55,8 +52,8 @@ const STUDIO_SPECS = [
     img: '/seq1.jpg',
     width: '1" to 4"',
     base: 'Georgette / Mono-Net',
-    moq: '10 Rolls (180m)',
-    dispatch: '72 Hours',
+    finish: 'Micro-Sequin Shimmer',
+    dispatch: 'Made in Surat',
     accentBg: 'from-fuchsia-700 to-purple-800',
     tintBg: 'bg-fuchsia-50 border-fuchsia-200',
     badgeText: 'text-fuchsia-700',
@@ -69,8 +66,8 @@ const STUDIO_SPECS = [
     img: '/gota1.jpg',
     width: '0.5" to 3"',
     base: 'Lurex Metallic Foil',
-    moq: '20 Rolls (360m)',
-    dispatch: '48 Hours',
+    finish: 'Kiran & Mirror Foil',
+    dispatch: 'Made in Surat',
     accentBg: 'from-amber-600 to-orange-700',
     tintBg: 'bg-amber-50 border-amber-200',
     badgeText: 'text-amber-700',
@@ -79,11 +76,7 @@ const STUDIO_SPECS = [
 
 const Home = () => {
   const [activeStudio, setActiveStudio] = useState(0);
-  const [calcCategory, setCalcCategory] = useState('Bridal Zari Borders');
-  const [calcRolls, setCalcRolls] = useState(25);
-
   const currentStudio = STUDIO_SPECS[activeStudio];
-  const estimatedMeters = calcRolls * 18;
 
   const collections = [
     {
@@ -102,7 +95,7 @@ const Home = () => {
       query: 'Cotton',
       subtitle: 'Breathable Eyelet & Pastel Trims',
       count: '4 Styles',
-      img: '/cotton.jpg',
+      img: '/cotton1.jpg',
       accentClass: 'from-emerald-700 to-teal-800 border-emerald-200',
       pillClass: 'bg-emerald-600 text-white',
     },
@@ -112,7 +105,7 @@ const Home = () => {
       query: 'Sequence',
       subtitle: 'Festive & Partywear Borders',
       count: '3 Styles',
-      img: '/fancy.jpg',
+      img: '/seq2.webp',
       accentClass: 'from-fuchsia-700 to-purple-800 border-fuchsia-200',
       pillClass: 'bg-fuchsia-700 text-white',
     },
@@ -122,7 +115,7 @@ const Home = () => {
       query: 'Gota Patti',
       subtitle: 'Traditional Rajasthani Heritage',
       count: '4 Styles',
-      img: '/gota1.jpg',
+      img: '/gota2.jpg',
       accentClass: 'from-amber-600 to-orange-700 border-amber-200',
       pillClass: 'bg-amber-600 text-white',
     },
@@ -132,27 +125,34 @@ const Home = () => {
     {
       step: '01',
       title: 'CAD Pattern & Punching',
-      desc: 'In-house designers convert your sketch or reference swatch into stitch files.',
+      desc: 'In-house designers convert motifs and sketches into high-precision stitch files.',
       badgeBg: 'bg-amber-400 text-[#2E0915]',
     },
     {
       step: '02',
-      title: 'Multi-Head Loom Production',
-      desc: 'Precision computerized embroidery with tension-controlled golden zari.',
+      title: 'Multi-Head Loom Craft',
+      desc: 'Computerized embroidery looms weaving smooth golden zari and silk thread.',
       badgeBg: 'bg-rose-400 text-white',
     },
     {
       step: '03',
-      title: 'Manual 100% QC Inspection',
-      desc: 'Every single meter checked for shine uniformity and zero loose threads.',
+      title: 'Manual 100% QC Check',
+      desc: 'Every meter inspected carefully for shine uniformity and clean edges.',
       badgeBg: 'bg-emerald-400 text-[#042F2E]',
     },
     {
       step: '04',
-      title: 'Roll Finishing & Dispatch',
-      desc: 'Neat 18-meter factory rolls packed and shipped across India.',
+      title: 'Finishing & Dispatch',
+      desc: 'Cleanly finished couture rolls packed and shipped across India.',
       badgeBg: 'bg-fuchsia-400 text-white',
     },
+  ];
+
+  const studioHighlights = [
+    { img: '/zari1.jpg', label: 'Bridal Pearl Zari', tag: 'Wedding' },
+    { img: '/cotton3.jpg', label: 'Pastel Cotton Trim', tag: 'Schiffli' },
+    { img: '/fancy.jpg', label: 'Floral Resham Work', tag: 'Couture' },
+    { img: '/zari4.jpg', label: 'Velvet Gold Border', tag: 'Bridal' },
   ];
 
   const testimonials = [
@@ -163,23 +163,18 @@ const Home = () => {
       borderClass: 'border-l-4 border-l-rose-600',
     },
     {
-      quote: '48-hour sample turnaround saved our festive collection launch. Cleanest cotton Schiffli finish in Surat.',
+      quote: 'Cleanest scalloped cotton Schiffli and vibrant festive laces we have sourced from Surat.',
       author: 'Aarav Ethnic House',
       city: 'Ahmedabad, Gujarat',
       borderClass: 'border-l-4 border-l-emerald-600',
     },
     {
-      quote: 'Direct factory pricing and transparent communication directly on WhatsApp for repeat wholesale rolls.',
+      quote: 'Authentic craftsmanship, crisp finishing, and reliable dispatch from their Pandesara unit.',
       author: 'Noor Bridal House',
       city: 'Chandni Chowk, Delhi',
       borderClass: 'border-l-4 border-l-amber-600',
     },
   ];
-
-  const handleEstimatorWhatsApp = () => {
-    const text = `Hi DM Lace Surat, I would like a wholesale quotation for:\nCategory: ${calcCategory}\nQuantity: ${calcRolls} Rolls (~${estimatedMeters} Meters)`;
-    window.open(`https://wa.me/919904630621?text=${encodeURIComponent(text)}`, '_blank');
-  };
 
   return (
     <>
@@ -187,7 +182,7 @@ const Home = () => {
         <title>DM Lace Surat | Bridal Zari, Cotton Schiffli &amp; Gota Patti Lace Manufacturer</title>
         <meta
           name="description"
-          content="DM Lace Surat is a wholesale lace manufacturer in GIDC Pandesara, Surat since 2021. Direct factory prices on Bridal Zari borders, Cotton Schiffli, Gota Patti, and Sequin saree laces."
+          content="DM Lace Surat is a wholesale lace manufacturer in GIDC Pandesara, Surat since 2021. Direct factory showcase of Bridal Zari borders, Cotton Schiffli, Gota Patti, and Sequin saree laces."
         />
         <meta
           name="keywords"
@@ -195,7 +190,7 @@ const Home = () => {
         />
         <link rel="canonical" href="https://dm-lace.vercel.app/" />
         <meta property="og:title" content="DM Lace Surat | Bridal Zari &amp; Designer Lace Manufacturer" />
-        <meta property="og:description" content="Explore 1,000+ wholesale Bridal Zari borders, Cotton Schiffli trims &amp; Gota Patti laces crafted in Surat." />
+        <meta property="og:description" content="Explore 1,000+ Bridal Zari borders, Cotton Schiffli trims &amp; Gota Patti laces crafted in Surat." />
         <meta property="og:url" content="https://dm-lace.vercel.app/" />
         <meta property="og:image" content="https://dm-lace.vercel.app/bridle.jpg" />
       </Helmet>
@@ -232,8 +227,8 @@ const Home = () => {
               </h1>
 
               <p className="text-rose-100/90 text-base md:text-lg max-w-xl leading-relaxed">
-                Factory-direct manufacturer of colourful Zari borders, Cotton Schiffli, Rajasthani Gota Patti,
-                and festive Sequin laces crafted for Indian bridal couture and fashion houses.
+                Dedicated Surat manufacturing studio showcasing colourful Bridal Zari borders, Cotton Schiffli,
+                Rajasthani Gota Patti, and festive Sequin laces crafted with precision since 2021.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
@@ -241,16 +236,15 @@ const Home = () => {
                   to="/designs"
                   className="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-[#2E0915] px-7 py-3.5 rounded-full font-bold text-sm hover:brightness-105 transition-all shadow-lg"
                 >
-                  <span>Explore Design Catalog</span>
+                  <span>Explore Design Showcase</span>
                   <ArrowRight size={17} />
                 </Link>
-                <a
-                  href="#bulk-estimator"
+                <Link
+                  to="/contact"
                   className="inline-flex items-center justify-center gap-2.5 border border-rose-200/35 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 rounded-full font-semibold text-sm transition-all"
                 >
-                  <Calculator size={16} className="text-amber-300" />
-                  <span>Estimate Bulk Rolls</span>
-                </a>
+                  <span>Visit or Contact Studio</span>
+                </Link>
               </div>
 
               <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-lg">
@@ -260,7 +254,7 @@ const Home = () => {
                 </div>
                 <div>
                   <p className="text-2xl sm:text-3xl font-extrabold text-rose-300">1,000+</p>
-                  <p className="text-xs text-rose-200/80 mt-0.5">Patterns Created</p>
+                  <p className="text-xs text-rose-200/80 mt-0.5">Patterns Crafted</p>
                 </div>
                 <div>
                   <p className="text-2xl sm:text-3xl font-extrabold text-emerald-300">500+</p>
@@ -306,14 +300,14 @@ const Home = () => {
               <div className="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-gradient-to-r from-white to-rose-50 text-[#231217] p-3 rounded-2xl shadow-xl border border-rose-200 max-w-[240px]">
                 <img
                   src="/zari2.jpg"
-                  alt="Crimson Gold Sari Border"
+                  alt="Emerald Gold Kasab Zari Border Roll"
                   className="w-12 h-12 rounded-xl object-cover shrink-0"
                 />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-rose-700">
-                    Bestseller #DM-ZR-02
+                    Signature #DM-ZR-02
                   </p>
-                  <p className="text-xs font-bold leading-snug">48-Hr Physical Sampling</p>
+                  <p className="text-xs font-bold leading-snug">Surat Atelier Original</p>
                 </div>
               </div>
             </motion.div>
@@ -330,7 +324,7 @@ const Home = () => {
                 <span className="flex items-center gap-2"><Sparkles size={13} className="text-amber-300" /> Rajasthani Gota Patti</span>
                 <span className="flex items-center gap-2"><Sparkles size={13} className="text-amber-300" /> Rani Pink &amp; Sequin Trims</span>
                 <span className="flex items-center gap-2"><Sparkles size={13} className="text-amber-300" /> Custom CAD Punching</span>
-                <span className="flex items-center gap-2"><Sparkles size={13} className="text-amber-300" /> Pan-India Dispatch</span>
+                <span className="flex items-center gap-2"><Sparkles size={13} className="text-amber-300" /> GIDC Pandesara Surat</span>
               </div>
             ))}
           </div>
@@ -342,10 +336,10 @@ const Home = () => {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-rose-700">
-                  Interactive Spec Guide
+                  Interactive Lookbook
                 </p>
                 <h2 className="text-3xl md:text-4xl font-bold text-[#231217] mt-1.5">
-                  Fabric <span className="font-serif italic text-rose-700">Atelier Studio</span>
+                  Fabric <span className="font-serif italic text-rose-700">Atelier Showcase</span>
                 </h2>
               </div>
 
@@ -387,7 +381,7 @@ const Home = () => {
                 <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
                   <div>
                     <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold ${currentStudio.tintBg} ${currentStudio.badgeText}`}>
-                      <Ruler size={13} /> Wholesale Specification
+                      <Sparkles size={13} /> Craft Highlight
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-bold text-[#231217] mt-3">
                       {currentStudio.title}
@@ -407,11 +401,11 @@ const Home = () => {
                       <p className="text-sm font-bold text-[#231217] mt-0.5">{currentStudio.base}</p>
                     </div>
                     <div className={`p-3.5 rounded-2xl border ${currentStudio.tintBg}`}>
-                      <p className="text-[11px] font-medium text-[#5E454D]">Wholesale MOQ</p>
-                      <p className="text-sm font-bold text-[#231217] mt-0.5">{currentStudio.moq}</p>
+                      <p className="text-[11px] font-medium text-[#5E454D]">Signature Style</p>
+                      <p className="text-sm font-bold text-[#231217] mt-0.5">{currentStudio.finish}</p>
                     </div>
                     <div className={`p-3.5 rounded-2xl border ${currentStudio.tintBg}`}>
-                      <p className="text-[11px] font-medium text-[#5E454D]">Sample Time</p>
+                      <p className="text-[11px] font-medium text-[#5E454D]">Origin</p>
                       <p className="text-sm font-bold text-emerald-700 mt-0.5">{currentStudio.dispatch}</p>
                     </div>
                   </div>
@@ -421,19 +415,19 @@ const Home = () => {
                       to={`/designs?category=${encodeURIComponent(currentStudio.key)}`}
                       className={`inline-flex items-center gap-2 bg-gradient-to-r ${currentStudio.accentBg} text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-full hover:brightness-110 transition-all shadow-md`}
                     >
-                      <span>View {currentStudio.label} Swatches</span>
+                      <span>View {currentStudio.label} Gallery</span>
                       <ArrowRight size={15} />
                     </Link>
                     <a
                       href={`https://wa.me/919904630621?text=${encodeURIComponent(
-                        `Hi DM Lace Surat, please send sample photos and rates for ${currentStudio.title}.`
+                        `Hi DM Lace Surat, I saw ${currentStudio.title} on your showcase website and would like to connect.`
                       )}`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-full transition-colors"
                     >
                       <MessageCircle size={15} />
-                      <span>Ask Rate on WhatsApp</span>
+                      <span>Chat on WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -458,7 +452,7 @@ const Home = () => {
                 to="/designs"
                 className="inline-flex items-center gap-2 text-sm font-bold text-rose-800 hover:text-amber-700 transition-colors"
               >
-                <span>Open Full Catalog (19 Patterns)</span>
+                <span>Open Full Showcase (19 Patterns)</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -503,7 +497,7 @@ const Home = () => {
                 Inside Our Surat Factory
               </p>
               <h2 className="text-3xl md:text-4xl font-bold mt-1.5">
-                How Every Roll is <span className="font-serif italic text-gold-gradient">Perfected</span>
+                How Every Lace Roll is <span className="font-serif italic text-gold-gradient">Perfected</span>
               </h2>
             </div>
 
@@ -524,81 +518,45 @@ const Home = () => {
           </div>
         </section>
 
-        {/* ====== COLORFUL WHOLESALE ESTIMATOR + BUYER REVIEWS ====== */}
-        <section id="bulk-estimator" className="py-16 md:py-24 px-4 md:px-8 bg-gradient-to-br from-[#FEF3C7]/70 via-[#FCE7F3]/75 to-[#EDE9FE]/75 border-y border-rose-200/70">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 atelier-card rounded-3xl p-6 sm:p-9 space-y-6">
+        {/* ====== CURATED STUDIO HIGHLIGHTS + BUYER REVIEWS SHOWCASE ====== */}
+        <section className="py-16 md:py-24 px-4 md:px-8 bg-gradient-to-br from-[#FEF3C7]/70 via-[#FCE7F3]/75 to-[#EDE9FE]/75 border-y border-rose-200/70">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* 4-Card Visual Lookbook Collage */}
+            <div className="lg:col-span-6 space-y-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-700">
-                  <Calculator size={14} /> Instant Order Planner
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#231217] mt-1">
-                  Estimate Your <span className="font-serif italic text-rose-700">Bulk Requirement</span>
-                </h2>
-                <p className="text-xs text-[#5E454D] mt-1">
-                  1 Standard Factory Roll = 18 Meters. Choose your roll count and request direct factory pricing.
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-rose-700">
+                  Studio Gallery
                 </p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#231217] mt-1">
+                  Handpicked <span className="font-serif italic text-rose-700">Lace Finishes</span>
+                </h2>
               </div>
 
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#231217] mb-1.5">
-                    Select Lace Category
-                  </label>
-                  <select
-                    value={calcCategory}
-                    onChange={(e) => setCalcCategory(e.target.value)}
-                    className="w-full bg-rose-50/60 border border-rose-200 rounded-xl px-4 py-3 text-sm font-semibold text-[#231217] outline-none"
+              <div className="grid grid-cols-2 gap-4">
+                {studioHighlights.map((item, idx) => (
+                  <Link
+                    key={idx}
+                    to="/designs"
+                    className="group relative rounded-2xl overflow-hidden border border-rose-200 shadow-md aspect-square"
                   >
-                    <option value="Bridal Zari Borders">Bridal Zari Borders</option>
-                    <option value="Cotton Schiffli Lace">Cotton Schiffli Lace</option>
-                    <option value="Sequence & Shimmer Trims">Sequence &amp; Shimmer Trims</option>
-                    <option value="Gota Patti">Gota Patti</option>
-                    <option value="Fancy Designer Trims">Fancy Designer Trims</option>
-                  </select>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-2">
-                    <span className="text-[#5E454D]">Quantity (Rolls)</span>
-                    <span className="text-rose-800 font-bold">{calcRolls} Rolls</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="5"
-                    max="200"
-                    step="5"
-                    value={calcRolls}
-                    onChange={(e) => setCalcRolls(Number(e.target.value))}
-                    className="w-full accent-rose-700 cursor-pointer"
-                  />
-                  <div className="flex justify-between text-[11px] text-[#5E454D] mt-1">
-                    <span>5 Rolls (Sample Bulk)</span>
-                    <span>200 Rolls (Factory Lot)</span>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#4A0D1D] to-[#701A75] text-white flex items-center justify-between shadow">
-                  <div>
-                    <p className="text-xs text-rose-200">Estimated Total Length</p>
-                    <p className="text-2xl font-extrabold text-amber-300">
-                      {estimatedMeters.toLocaleString('en-IN')} Meters
-                    </p>
-                  </div>
-                  <CheckCircle2 size={24} className="text-emerald-300" />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleEstimatorWhatsApp}
-                  className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 rounded-full shadow-md transition-colors"
-                >
-                  <MessageCircle size={17} />
-                  <span>Get Factory Rate on WhatsApp</span>
-                </button>
+                    <img
+                      src={item.img}
+                      alt={item.label}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2E0915]/85 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        {item.tag}
+                      </span>
+                      <p className="text-white text-xs sm:text-sm font-bold leading-snug">{item.label}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
 
+            {/* Partner Testimonials */}
             <div className="lg:col-span-6 space-y-4">
               <div className="mb-2">
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-700">
@@ -631,11 +589,11 @@ const Home = () => {
                 <Award size={22} />
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
-                Visit Our Surat Unit or Order{' '}
-                <span className="font-serif italic text-gold-gradient">Sample Swatches</span>
+                Explore Our Full Surat{' '}
+                <span className="font-serif italic text-gold-gradient">Couture Collection</span>
               </h2>
               <p className="text-rose-100 text-sm md:text-base">
-                Speak directly with our Pandesara sales desk for wholesale pricing, dye-matching, and custom jobwork.
+                Connect with our GIDC Pandesara unit for bespoke dyeing, custom punching, or factory visits.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
                 <a
@@ -650,7 +608,7 @@ const Home = () => {
                   className="inline-flex items-center justify-center gap-2 border border-white/30 bg-white/10 hover:bg-white/20 text-white px-7 py-3.5 rounded-full font-semibold text-sm transition-all w-full sm:w-auto"
                 >
                   <ShieldCheck size={16} className="text-amber-300" />
-                  <span>Browse 19 Designs</span>
+                  <span>View Design Gallery</span>
                 </Link>
               </div>
             </div>

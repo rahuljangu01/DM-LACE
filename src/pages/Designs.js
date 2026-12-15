@@ -10,11 +10,7 @@ import {
   ZoomIn,
   Search,
   ChevronLeft,
-  ChevronRight,
-  Check,
-  Plus,
-  ShoppingBag,
-  Trash2
+  ChevronRight
 } from 'lucide-react';
 
 const CATEGORY_META = {
@@ -34,7 +30,6 @@ const Designs = () => {
   const [activeCategory, setActiveCategory] = useState(initialCat);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDesign, setSelectedDesign] = useState(null);
-  const [sampleTray, setSampleTray] = useState([]);
 
   useEffect(() => {
     const paramCat = searchParams.get('category');
@@ -93,15 +88,6 @@ const Designs = () => {
     });
   }, [designData, activeCategory, searchTerm]);
 
-  const toggleSampleItem = (design, e) => {
-    if (e) e.stopPropagation();
-    setSampleTray((prev) =>
-      prev.some((d) => d.id === design.id)
-        ? prev.filter((d) => d.id !== design.id)
-        : [...prev, design]
-    );
-  };
-
   const stepLightbox = useCallback(
     (dir) => {
       if (!selectedDesign || filteredDesigns.length <= 1) return;
@@ -123,35 +109,29 @@ const Designs = () => {
     return () => window.removeEventListener('keydown', handleKeys);
   }, [selectedDesign, stepLightbox]);
 
-  const sendSampleTrayToWhatsApp = () => {
-    const codesList = sampleTray.map((d) => `• ${d.code} — ${d.title} (${d.width})`).join('\n');
-    const text = `Hi DM Lace Surat, please send sample details & wholesale roll pricing for these selected patterns:\n${codesList}`;
-    window.open(`https://wa.me/919904630621?text=${encodeURIComponent(text)}`, '_blank');
-  };
-
   return (
     <>
       <Helmet>
         <title>Lace Design Catalog | Wholesale Zari, Cotton Schiffli &amp; Gota Borders — DM Lace Surat</title>
         <meta
           name="description"
-          content="Browse DM Lace Surat's wholesale lace design catalog: Bridal Zari borders, Cotton Schiffli trims, Rajasthani Gota Patti ribbons, Sequin laces &amp; saree borders."
+          content="Browse DM Lace Surat's wholesale lace design showcase: Bridal Zari borders, Cotton Schiffli trims, Rajasthani Gota Patti ribbons, Sequin laces &amp; saree borders."
         />
         <link rel="canonical" href="https://dm-lace.vercel.app/designs" />
-        <meta property="og:title" content="DM Lace Design Catalog | Wholesale Saree &amp; Lehenga Borders" />
+        <meta property="og:title" content="DM Lace Design Showcase | Wholesale Saree &amp; Lehenga Borders" />
         <meta property="og:url" content="https://dm-lace.vercel.app/designs" />
       </Helmet>
 
-      <div className="bg-gradient-to-br from-[#FFF3ED] via-[#FCE8F3] to-[#FFF6EB] min-h-screen pt-28 md:pt-32 pb-28 px-4 md:px-8">
+      <div className="bg-gradient-to-br from-[#FFF3ED] via-[#FCE8F3] to-[#FFF6EB] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">
         <div className="max-w-4xl mx-auto text-center mb-10">
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-rose-700 mb-2">
-            <Sparkles size={14} /> Vibrant Wholesale Archive
+            <Sparkles size={14} /> Vibrant Studio Archive
           </p>
           <h1 className="text-3xl sm:text-5xl font-bold text-[#231217] tracking-tight">
-            Exclusive <span className="font-serif italic text-rose-700">Lace Designs</span>
+            Exclusive <span className="font-serif italic text-rose-700">Lace Showcase</span>
           </h1>
           <p className="text-sm sm:text-base text-[#5E454D] mt-2.5 max-w-xl mx-auto">
-            Select patterns using <strong>+ Select Sample</strong> to request wholesale rates for your whole list on WhatsApp.
+            Explore our pure cotton Schiffli, bridal Zari, Gota Patti, and Sequin border designs. Click any card for a closer look.
           </p>
 
           <div className="max-w-md mx-auto mt-6 relative">
@@ -199,15 +179,13 @@ const Designs = () => {
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
           >
             {filteredDesigns.map((design) => {
-              const isInTray = sampleTray.some((s) => s.id === design.id);
               const meta = CATEGORY_META[design.category] || CATEGORY_META.All;
               return (
-                <div
+                <button
                   key={design.id}
+                  type="button"
                   onClick={() => setSelectedDesign(design)}
-                  className={`group atelier-card rounded-2xl overflow-hidden text-left cursor-pointer hover:-translate-y-1 transition-all duration-300 ${
-                    isInTray ? 'ring-2 ring-rose-600' : ''
-                  }`}
+                  className="group atelier-card rounded-2xl overflow-hidden text-left hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300"
                 >
                   <div className="relative aspect-[4/4] overflow-hidden bg-rose-100">
                     <img
@@ -224,38 +202,17 @@ const Designs = () => {
                     </span>
                   </div>
 
-                  <div className="p-4 space-y-2.5">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
-                          {design.category}
-                        </span>
-                        <span className="text-[11px] font-medium text-[#5E454D]">{design.width}</span>
-                      </div>
-                      <h3 className="text-sm font-bold text-[#231217] mt-0.5 truncate">{design.title}</h3>
+                  <div className="p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                        {design.category}
+                      </span>
+                      <span className="text-[11px] font-medium text-[#5E454D]">{design.width}</span>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => toggleSampleItem(design, e)}
-                      className={`w-full py-2 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all ${
-                        isInTray
-                          ? `bg-gradient-to-r ${meta.gradient} text-white`
-                          : 'bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200'
-                      }`}
-                    >
-                      {isInTray ? (
-                        <>
-                          <Check size={14} /> Added to Sample Bag
-                        </>
-                      ) : (
-                        <>
-                          <Plus size={14} /> Select Sample
-                        </>
-                      )}
-                    </button>
+                    <h3 className="text-sm font-bold text-[#231217] mt-1 truncate">{design.title}</h3>
+                    <p className="text-xs text-[#5E454D] mt-0.5 truncate">{design.base}</p>
                   </div>
-                </div>
+                </button>
               );
             })}
           </motion.div>
@@ -281,63 +238,22 @@ const Designs = () => {
 
         <div className="max-w-4xl mx-auto text-center mt-16 p-8 md:p-10 rounded-3xl bg-gradient-to-r from-[#4A0D1D] via-[#701A75] to-[#B45309] text-white shadow-xl">
           <h2 className="text-2xl md:text-3xl font-bold">
-            Need Custom Punching or Bulk Rolls?
+            Custom Dyeing &amp; Embroidery Punching in Surat
           </h2>
           <p className="text-sm text-rose-100 mt-2 mb-6 max-w-lg mx-auto">
-            Direct factory pricing from GIDC Pandesara, Surat with fast 48–72 hour custom sample turnaround.
+            Looking for bespoke saree borders or bridal lehenga trims tailored to your brand&apos;s colour palette?
           </p>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 px-7 py-3 bg-amber-400 text-[#2E0915] font-bold text-xs uppercase tracking-wider rounded-full hover:bg-amber-300 transition-colors"
           >
-            <span>Request Custom Quote</span>
+            <span>Connect with Studio</span>
             <ArrowRight size={15} />
           </Link>
         </div>
       </div>
 
-      <AnimatePresence>
-        {sampleTray.length > 0 && (
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            className="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-[180] bg-gradient-to-r from-[#3A0C18] to-[#581148] text-white border border-amber-300/40 rounded-2xl p-4 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-400 text-[#2E0915] flex items-center justify-center shrink-0">
-                <ShoppingBag size={18} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold">{sampleTray.length} Pattern(s) Selected</p>
-                <p className="text-xs text-rose-200 truncate max-w-[260px]">
-                  {sampleTray.map((d) => d.code).join(', ')}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSampleTray([])}
-                className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-rose-100"
-                title="Clear sample list"
-              >
-                <Trash2 size={15} />
-              </button>
-              <button
-                type="button"
-                onClick={sendSampleTrayToWhatsApp}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#042F2E] font-bold text-xs px-5 py-2.5 rounded-xl transition-colors"
-              >
-                <MessageCircle size={15} />
-                <span>Request Bulk Quote</span>
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+      {/* Lookbook Preview Lightbox Modal */}
       <AnimatePresence>
         {selectedDesign && (
           <motion.div
@@ -402,35 +318,26 @@ const Designs = () => {
                 </div>
                 <h3 className="text-xl font-bold text-[#231217] mt-1">{selectedDesign.title}</h3>
                 <p className="text-xs text-[#5E454D] mt-2 leading-relaxed">
-                  Available in 18-meter rolls, custom dye shades, and tailored zari finishes from DM Lace Surat.
+                  Handcrafted at DM Lace Surat. Custom shades and tailored finishes available upon request.
                 </p>
 
                 <div className="flex flex-wrap gap-2.5 mt-5">
                   <a
                     href={`https://wa.me/919904630621?text=${encodeURIComponent(
-                      `Hi DM Lace Surat, I want a bulk quote for ${selectedDesign.title} (${selectedDesign.code}).`
+                      `Hi DM Lace Surat, I liked ${selectedDesign.title} (${selectedDesign.code}) on your showcase website.`
                     )}`}
                     target="_blank"
                     rel="noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-full hover:bg-emerald-700 transition-colors"
                   >
-                    <MessageCircle size={15} /> Enquire on WhatsApp
+                    <MessageCircle size={15} /> Ask on WhatsApp
                   </a>
-                  <button
-                    type="button"
-                    onClick={(e) => toggleSampleItem(selectedDesign, e)}
+                  <Link
+                    to="/contact"
                     className="inline-flex items-center justify-center gap-1.5 bg-rose-700 text-white font-bold text-xs uppercase tracking-wider py-3 px-5 rounded-full hover:bg-rose-800 transition-colors"
                   >
-                    {sampleTray.some((s) => s.id === selectedDesign.id) ? (
-                      <>
-                        <Check size={14} /> Selected
-                      </>
-                    ) : (
-                      <>
-                        <Plus size={14} /> Sample Bag
-                      </>
-                    )}
-                  </button>
+                    Contact Studio
+                  </Link>
                 </div>
               </div>
             </motion.div>

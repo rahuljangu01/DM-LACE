@@ -91,7 +91,7 @@ const Navbar = () => {
                 className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-rose-400 to-pink-500 text-white px-5 py-2.5 rounded-full font-bold text-xs tracking-wide hover:brightness-110 transition-all shadow-md"
               >
                 <Sparkles size={13} />
-                <span>Get Bulk Quote</span>
+                <span>Contact Studio</span>
               </Link>
 
               <button
