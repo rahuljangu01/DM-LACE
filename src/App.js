@@ -44,16 +44,12 @@ function AppContent() {
   }, [location]);
 
   return (
-    <div className="bg-[#FAF7F2] text-[#181311] min-h-screen flex flex-col font-sans selection:bg-[#C5A059] selection:text-white relative">
+    <div className="bg-gradient-to-b from-[#FFF4EC] via-[#FDF0F3] to-[#FFF6EA] text-[#231217] min-h-screen flex flex-col font-sans selection:bg-[#9D174D] selection:text-white relative">
       <Helmet>
         <title>DM Lace Surat | Premium Lace Manufacturer &amp; Wholesale Supplier</title>
         <meta
           name="description"
           content="DM Lace Surat: Leading manufacturer of Zari borders, Cotton laces, and Designer trims since 2021. High-quality jobwork and wholesale supply in Surat."
-        />
-        <meta
-          name="keywords"
-          content="Lace manufacturer Surat, Zari border wholesale, Cotton lace factory, DM Lace, Jobwork Surat"
         />
       </Helmet>
 
@@ -66,58 +62,10 @@ function AppContent() {
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
-            <Route
-              path="/"
-              element={
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <Home />
-                </motion.div>
-              }
-            />
-            <Route
-              path="/designs"
-              element={
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <Designs />
-                </motion.div>
-              }
-            />
-            <Route
-              path="/about"
-              element={
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <About />
-                </motion.div>
-              }
-            />
-            <Route
-              path="/contact"
-              element={
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <Contact />
-                </motion.div>
-              }
-            />
+            <Route path="/" element={<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}><Home /></motion.div>} />
+            <Route path="/designs" element={<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}><Designs /></motion.div>} />
+            <Route path="/about" element={<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}><About /></motion.div>} />
+            <Route path="/contact" element={<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}><Contact /></motion.div>} />
             <Route path="*" element={<Home />} />
           </Routes>
         </AnimatePresence>

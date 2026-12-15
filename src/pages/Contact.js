@@ -19,7 +19,7 @@ const Contact = () => {
       value: '+91 99046 30621',
       sub: 'Bulk Sales & Jobwork Desk',
       href: 'tel:+919904630621',
-      external: false,
+      iconClass: 'bg-rose-100 text-rose-700',
     },
     {
       icon: Mail,
@@ -27,7 +27,7 @@ const Contact = () => {
       value: 'sales@dmlacesurat.com',
       sub: 'Catalogs & Business Correspondence',
       href: 'mailto:sales@dmlacesurat.com',
-      external: false,
+      iconClass: 'bg-amber-100 text-amber-700',
     },
     {
       icon: MapPin,
@@ -36,6 +36,7 @@ const Contact = () => {
       sub: 'Plot No. 124, Surat - 395021, Gujarat',
       href: 'https://maps.google.com/?q=GIDC+Pandesara+Surat+395021',
       external: true,
+      iconClass: 'bg-emerald-100 text-emerald-700',
     },
   ];
 
@@ -60,29 +61,23 @@ const Contact = () => {
     <>
       <Helmet>
         <title>Contact DM Lace Surat | Factory Location &amp; Bulk Enquiries</title>
-        <meta
-          name="description"
-          content="Get in touch with DM Lace Surat for bulk orders and jobwork. Visit our factory in GIDC Pandesara or contact us directly."
-        />
       </Helmet>
 
-      <div className="bg-[#FAF7F2] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">
+      <div className="bg-gradient-to-br from-[#FFF3ED] via-[#FCE8F3] to-[#ECFDF5] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B68932] mb-2">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-rose-700 mb-2">
               Factory Desk
             </p>
-            <h1 className="text-3xl sm:text-5xl font-bold text-[#181311]">
-              Get in <span className="font-serif italic text-[#B68932]">Touch</span>
+            <h1 className="text-3xl sm:text-5xl font-bold text-[#231217]">
+              Get in <span className="font-serif italic text-rose-700">Touch</span>
             </h1>
-            <p className="text-sm sm:text-base text-[#5E544C] mt-2.5">
+            <p className="text-sm sm:text-base text-[#5E454D] mt-2.5">
               Need sample swatches, custom punching, or bulk wholesale pricing? Reach our Surat factory directly.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Info Cards */}
             <div className="lg:col-span-5 space-y-4">
               {contactInfo.map((item, i) => (
                 <a
@@ -90,31 +85,31 @@ const Contact = () => {
                   href={item.href}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noreferrer' : undefined}
-                  className="block atelier-card rounded-2xl p-5 hover:border-[#B68932] transition-all group"
+                  className="block atelier-card rounded-2xl p-5 hover:border-rose-400 transition-all group"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#F3ECE1] text-[#B68932] flex items-center justify-center shrink-0 group-hover:bg-[#181311] group-hover:text-white transition-colors">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${item.iconClass}`}>
                       <item.icon size={19} />
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#B68932]">
+                      <p className="text-xs font-bold uppercase tracking-wider text-rose-700">
                         {item.label}
                       </p>
-                      <p className="text-base font-bold text-[#181311] mt-0.5">{item.value}</p>
-                      <p className="text-xs text-[#5E544C] mt-0.5">{item.sub}</p>
+                      <p className="text-base font-bold text-[#231217] mt-0.5">{item.value}</p>
+                      <p className="text-xs text-[#5E454D] mt-0.5">{item.sub}</p>
                     </div>
                   </div>
                 </a>
               ))}
 
               <div className="atelier-card rounded-2xl p-5 flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#F3ECE1] text-[#B68932] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center shrink-0">
                   <Clock size={19} />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B68932]">Factory Timings</p>
-                  <p className="text-sm font-bold text-[#181311] mt-0.5">Mon – Sat: 9:30 AM – 8:00 PM</p>
-                  <p className="text-xs text-[#5E544C] mt-0.5">Same-day dispatch for in-stock rolls</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Factory Timings</p>
+                  <p className="text-sm font-bold text-[#231217] mt-0.5">Mon – Sat: 9:30 AM – 8:00 PM</p>
+                  <p className="text-xs text-[#5E454D] mt-0.5">Same-day dispatch for in-stock rolls</p>
                 </div>
               </div>
 
@@ -130,12 +125,11 @@ const Contact = () => {
               </a>
             </div>
 
-            {/* Right Bulk Enquiry Form */}
             <div className="lg:col-span-7 atelier-card rounded-3xl p-6 sm:p-10">
-              <h2 className="text-2xl font-bold text-[#181311] mb-1">
-                Send a <span className="font-serif italic text-[#B68932]">Bulk Enquiry</span>
+              <h2 className="text-2xl font-bold text-[#231217] mb-1">
+                Send a <span className="font-serif italic text-rose-700">Bulk Enquiry</span>
               </h2>
-              <p className="text-xs text-[#5E544C] mb-6">
+              <p className="text-xs text-[#5E454D] mb-6">
                 Fill in your details below and we will open WhatsApp with your structured enquiry.
               </p>
 
@@ -149,7 +143,7 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#231217] mb-1.5">
                       Your Name
                     </label>
                     <input
@@ -158,11 +152,11 @@ const Contact = () => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Enter your name"
-                      className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none"
+                      className="w-full bg-rose-50/50 border border-rose-200 focus:border-rose-600 rounded-xl px-4 py-3 text-sm text-[#231217] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#231217] mb-1.5">
                       Company / Boutique Name
                     </label>
                     <input
@@ -170,19 +164,19 @@ const Contact = () => {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Your brand name"
-                      className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none"
+                      className="w-full bg-rose-50/50 border border-rose-200 focus:border-rose-600 rounded-xl px-4 py-3 text-sm text-[#231217] outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#231217] mb-1.5">
                     Lace Category
                   </label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none"
+                    className="w-full bg-rose-50/50 border border-rose-200 focus:border-rose-600 rounded-xl px-4 py-3 text-sm text-[#231217] outline-none"
                   >
                     <option value="Bridal Zari Borders">Bridal Zari Borders</option>
                     <option value="Cotton Schiffli Lace">Cotton Schiffli Lace</option>
@@ -193,7 +187,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#231217] mb-1.5">
                     Estimated Quantity
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -204,8 +198,8 @@ const Contact = () => {
                         onClick={() => setFormData({ ...formData, quantity: tier })}
                         className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
                           formData.quantity === tier
-                            ? 'bg-[#181311] text-white border-[#181311]'
-                            : 'bg-[#FAF7F2] text-[#5E544C] border-[#E5DAC8] hover:border-[#B68932]'
+                            ? 'bg-gradient-to-r from-rose-700 to-amber-600 text-white border-transparent shadow-sm'
+                            : 'bg-rose-50 text-[#5E454D] border-rose-200 hover:border-rose-400'
                         }`}
                       >
                         {tier}
@@ -215,7 +209,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#231217] mb-1.5">
                     Order Requirements / Message
                   </label>
                   <textarea
@@ -224,13 +218,13 @@ const Contact = () => {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Mention design codes, dye colors, or shipping city..."
-                    className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none resize-none"
+                    className="w-full bg-rose-50/50 border border-rose-200 focus:border-rose-600 rounded-xl px-4 py-3 text-sm text-[#231217] outline-none resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2.5 bg-[#181311] hover:bg-[#B68932] text-white font-bold text-sm py-3.5 rounded-full transition-colors shadow-md"
+                  className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-rose-700 via-pink-700 to-amber-600 text-white font-bold text-sm py-3.5 rounded-full hover:brightness-110 transition-all shadow-md"
                 >
                   <Send size={16} />
                   <span>Send Enquiry via WhatsApp</span>
