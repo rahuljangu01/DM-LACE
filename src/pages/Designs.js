@@ -43,25 +43,25 @@ const Designs = () => {
 
   const designData = useMemo(
     () => [
-      { id: 1, code: 'DM-CT-01', category: 'Cotton', title: 'Chikan Floral Pallu Trim', width: '2.5"', base: '100% Cotton', img: '/cotton1.jpg' },
+      { id: 1, code: 'DM-CT-01', category: 'Cotton', title: 'White Floral Cotton Border', width: '2.5"', base: '100% Cotton', img: '/cotton1.jpg' },
       { id: 2, code: 'DM-CT-02', category: 'Cotton', title: 'Scalloped Bobbin Lace', width: '1.75"', base: 'Cambric Cotton', img: '/cotton2.jpg' },
-      { id: 3, code: 'DM-CT-03', category: 'Cotton', title: 'Eyelet Lucknowi Border', width: '3.0"', base: 'Combed Cotton', img: '/cotton3.jpg' },
-      { id: 4, code: 'DM-CT-04', category: 'Cotton', title: 'Bridal Ivory Gown Trim', width: '1.25"', base: 'Pure Cotton', img: '/cotton4.jpg' },
-      { id: 5, code: 'DM-ZR-01', category: 'Zari', title: 'Royal Zardozi Motif', width: '3.5"', base: 'Kasab Zari', img: '/zari1.jpg' },
-      { id: 6, code: 'DM-ZR-02', category: 'Zari', title: 'Crimson & Gold Border', width: '2.75"', base: 'Metallic Zari', img: '/zari2.jpg' },
-      { id: 7, code: 'DM-ZR-03', category: 'Zari', title: 'Tissue Silk Zari Trim', width: '4.0"', base: 'Silver & Gold Zari', img: '/zari3.jpg' },
-      { id: 8, code: 'DM-ZR-04', category: 'Zari', title: 'Emerald & Maroon Zari', width: '2.0"', base: 'Pure Silk Base', img: '/zari4.jpg' },
-      { id: 9, code: 'DM-SQ-01', category: 'Sequence', title: 'Gold Couture Shimmer', width: '2.5"', base: 'Embossed Sequin', img: '/seq1.jpg' },
-      { id: 10, code: 'DM-SQ-02', category: 'Sequence', title: 'Shimmer Party Border', width: '3.0"', base: 'Georgette Base', img: '/seq2.webp' },
-      { id: 11, code: 'DM-SQ-03', category: 'Sequence', title: 'Bridal Sitara Lace', width: '3.5"', base: 'Micro-Sequin', img: '/seq3.webp' },
-      { id: 12, code: 'DM-GP-01', category: 'Gota Patti', title: 'Kota Festive Gota Trim', width: '1.5"', base: 'Lurex Foil', img: '/gota1.jpg' },
-      { id: 13, code: 'DM-GP-02', category: 'Gota Patti', title: 'Bandhani Zari Gota', width: '2.25"', base: 'Banarasi Base', img: '/gota2.jpg' },
-      { id: 14, code: 'DM-GP-03', category: 'Gota Patti', title: 'Rose & Green Pastel Edge', width: '1.25"', base: 'Multi-Thread', img: '/gota3.jpg' },
-      { id: 15, code: 'DM-GP-04', category: 'Gota Patti', title: 'Velvet Gold Bridal Trim', width: '3.25"', base: 'Couture Velvet', img: '/gota4.jpg' },
-      { id: 16, code: 'DM-FN-01', category: 'Fancy', title: 'Boutique Zardozi Trim', width: '2.0"', base: 'Resham Thread', img: '/fancy1.jpg' },
-      { id: 17, code: 'DM-FN-02', category: 'Fancy', title: 'Handcrafted Saree Border', width: '3.0"', base: 'Vibrant Silk', img: '/fancy2.jpg' },
-      { id: 18, code: 'DM-FN-03', category: 'Fancy', title: 'Lehenga Heavy Bridal Trim', width: '4.25"', base: 'Bridal Blend', img: '/fancy3.jpg' },
-      { id: 19, code: 'DM-FN-04', category: 'Fancy', title: 'Heritage Silk Borders', width: '2.5"', base: 'Thread & Zari', img: '/fancy4.jpg' },
+      { id: 3, code: 'DM-CT-03', category: 'Cotton', title: 'Peach & Ivory Schiffli Lace', width: '3.0"', base: 'Combed Cotton', img: '/cotton3.jpg' },
+      { id: 4, code: 'DM-CT-04', category: 'Cotton', title: 'Daisy Eyelet Cotton Trim', width: '1.25"', base: 'Pure Cotton', img: '/cotton4.jpg' },
+      { id: 5, code: 'DM-ZR-01', category: 'Zari', title: 'Crimson Pearl Zari Border', width: '3.5"', base: 'Kasab Zari', img: '/zari1.jpg' },
+      { id: 6, code: 'DM-ZR-02', category: 'Zari', title: 'Emerald & Gold Kasab Roll', width: '3.0"', base: 'Silk Kasab Zari', img: '/zari2.jpg' },
+      { id: 7, code: 'DM-ZR-03', category: 'Zari', title: 'Bridal Motif Zari Trim', width: '4.0"', base: 'Bridal Silk & Pearl', img: '/zari3.jpg' },
+      { id: 8, code: 'DM-ZR-04', category: 'Zari', title: 'Rani & Turquoise Velvet Border', width: '3.75"', base: 'Velvet Zari & Pearl', img: '/zari4.jpg' },
+      { id: 9, code: 'DM-SQ-01', category: 'Sequence', title: 'Champagne Micro-Sequin Roll', width: '2.5"', base: 'Rose-Gold Sequin', img: '/seq1.jpg' },
+      { id: 10, code: 'DM-SQ-02', category: 'Sequence', title: 'Saffron Shimmer Party Lace', width: '3.0"', base: 'Gold Sequin & Net', img: '/seq2.webp' },
+      { id: 11, code: 'DM-SQ-03', category: 'Sequence', title: 'Multi-Shade Kundan Paisley Lace', width: '3.5"', base: 'Kundan & Sequin', img: '/seq3.webp' },
+      { id: 12, code: 'DM-GP-01', category: 'Gota Patti', title: 'Saffron & Pink Gota Rolls', width: '1.5"', base: 'Kiran Lurex Foil', img: '/gota1.jpg' },
+      { id: 13, code: 'DM-GP-02', category: 'Gota Patti', title: 'Gold Mirror Gota Strip', width: '2.25"', base: 'Mirror & Zari', img: '/gota2.jpg' },
+      { id: 14, code: 'DM-GP-03', category: 'Gota Patti', title: 'Rani Pink Kiran Gota Trim', width: '1.25"', base: 'Festive Gota Foil', img: '/gota3.jpg' },
+      { id: 15, code: 'DM-GP-04', category: 'Gota Patti', title: 'Marigold Diamond Gota Lace', width: '2.0"', base: 'Couture Lurex', img: '/gota4.jpg' },
+      { id: 16, code: 'DM-FN-01', category: 'Fancy', title: 'Paisley Resham Border', width: '2.0"', base: 'Resham Thread', img: '/fancy1.jpg' },
+      { id: 17, code: 'DM-FN-02', category: 'Fancy', title: 'Vibrant Floral Saree Laces', width: '3.0"', base: 'Multi-Thread Silk', img: '/fancy2.jpg' },
+      { id: 18, code: 'DM-FN-03', category: 'Fancy', title: 'Velvet Pearl Bridal Border', width: '4.25"', base: 'Bridal Velvet', img: '/fancy3.jpg' },
+      { id: 19, code: 'DM-FN-04', category: 'Fancy', title: 'Festive Multi-Tone Borders', width: '2.5"', base: 'Thread & Zari', img: '/fancy4.jpg' },
     ],
     []
   );
@@ -132,7 +132,14 @@ const Designs = () => {
   return (
     <>
       <Helmet>
-        <title>Lace Design Gallery | Zari, Cotton &amp; Sequence Borders - DM Lace</title>
+        <title>Lace Design Catalog | Wholesale Zari, Cotton Schiffli &amp; Gota Borders — DM Lace Surat</title>
+        <meta
+          name="description"
+          content="Browse DM Lace Surat's wholesale lace design catalog: Bridal Zari borders, Cotton Schiffli trims, Rajasthani Gota Patti ribbons, Sequin laces &amp; saree borders."
+        />
+        <link rel="canonical" href="https://dm-lace.vercel.app/designs" />
+        <meta property="og:title" content="DM Lace Design Catalog | Wholesale Saree &amp; Lehenga Borders" />
+        <meta property="og:url" content="https://dm-lace.vercel.app/designs" />
       </Helmet>
 
       <div className="bg-gradient-to-br from-[#FFF3ED] via-[#FCE8F3] to-[#FFF6EB] min-h-screen pt-28 md:pt-32 pb-28 px-4 md:px-8">

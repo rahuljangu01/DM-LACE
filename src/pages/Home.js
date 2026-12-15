@@ -184,11 +184,20 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>DM Lace Surat | Best Lace Manufacturer &amp; Wholesale Supplier in India</title>
+        <title>DM Lace Surat | Bridal Zari, Cotton Schiffli &amp; Gota Patti Lace Manufacturer</title>
         <meta
           name="description"
-          content="DM Lace Surat: Leading manufacturer of premium Zari borders, Cotton Schiffli laces, and Designer trims. Specialized in bulk supply and high-quality jobwork since 2021."
+          content="DM Lace Surat is a wholesale lace manufacturer in GIDC Pandesara, Surat since 2021. Direct factory prices on Bridal Zari borders, Cotton Schiffli, Gota Patti, and Sequin saree laces."
         />
+        <meta
+          name="keywords"
+          content="DM Lace Surat, lace manufacturer Surat, bridal zari border wholesale, cotton schiffli lace, gota patti trim, sequin saree border, Pandesara lace factory"
+        />
+        <link rel="canonical" href="https://dm-lace.vercel.app/" />
+        <meta property="og:title" content="DM Lace Surat | Bridal Zari &amp; Designer Lace Manufacturer" />
+        <meta property="og:description" content="Explore 1,000+ wholesale Bridal Zari borders, Cotton Schiffli trims &amp; Gota Patti laces crafted in Surat." />
+        <meta property="og:url" content="https://dm-lace.vercel.app/" />
+        <meta property="og:image" content="https://dm-lace.vercel.app/bridle.jpg" />
       </Helmet>
 
       <div className="text-[#231217] overflow-hidden">

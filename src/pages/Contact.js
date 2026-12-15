@@ -60,7 +60,14 @@ const Contact = () => {
   return (
     <>
       <Helmet>
-        <title>Contact DM Lace Surat | Factory Location &amp; Bulk Enquiries</title>
+        <title>Contact DM Lace Surat | Pandesara Factory Address &amp; Wholesale Quote</title>
+        <meta
+          name="description"
+          content="Contact DM Lace Surat at Plot No. 124, GIDC Industrial Estate, Pandesara, Surat or call +91 99046 30621 for wholesale lace rolls, custom punching, and sample swatches."
+        />
+        <link rel="canonical" href="https://dm-lace.vercel.app/contact" />
+        <meta property="og:title" content="Contact DM Lace Surat | Wholesale Lace Enquiries" />
+        <meta property="og:url" content="https://dm-lace.vercel.app/contact" />
       </Helmet>
 
       <div className="bg-gradient-to-br from-[#FFF3ED] via-[#FCE8F3] to-[#ECFDF5] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">

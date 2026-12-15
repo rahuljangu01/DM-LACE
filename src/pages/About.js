@@ -36,7 +36,14 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>About DM Lace Surat | Our Legacy &amp; Craftsmanship</title>
+        <title>About DM Lace Surat | Founder Mr. Kanaram &amp; Surat Lace Factory</title>
+        <meta
+          name="description"
+          content="Learn about DM Lace Surat, founded in 2021 by Mr. Kanaram at GIDC Pandesara, Surat. Multi-head embroidery looms producing export-grade bridal laces &amp; jobwork."
+        />
+        <link rel="canonical" href="https://dm-lace.vercel.app/about" />
+        <meta property="og:title" content="About DM Lace Surat | Our Story &amp; Factory Craftsmanship" />
+        <meta property="og:url" content="https://dm-lace.vercel.app/about" />
       </Helmet>
 
       <div className="bg-gradient-to-b from-[#FFF3ED] via-[#FCE8F3] to-[#FFF6EA] text-[#231217] overflow-hidden">
@@ -122,7 +129,7 @@ const About = () => {
                   <img src="/image3.jpg" alt="Finished Lace Rolls" className="w-full h-full object-cover" />
                 </div>
                 <div className="rounded-3xl overflow-hidden border border-rose-200 shadow-md aspect-[4/5]">
-                  <img src="/image4.avif" alt="Boutique Trim Finish" className="w-full h-full object-cover" />
+                  <img src="/seq1.jpg" alt="Champagne Sequin Couture Lace Roll" className="w-full h-full object-cover" />
                 </div>
               </div>
             </div>
