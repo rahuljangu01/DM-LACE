@@ -3,68 +3,101 @@ import { Send, MessageCircle, MapPin, Phone, Mail, ArrowRight, CheckCircle2 } fr
 import { Helmet } from 'react-helmet-async';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', company: '', message: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    company: '',
+    category: 'Bridal Zari Borders',
+    message: '',
+  });
   const [submitted, setSubmitted] = useState(false);
 
   const contactInfo = [
-    { icon: Phone, label: "Call Us", value: "+91 99046 30621", sub: "Bulk Sales Enquiry", href: "tel:+919904630621", external: false },
-    { icon: Mail, label: "Email", value: "sales@dmlacesurat.com", sub: "Official Correspondence", href: "mailto:sales@dmlacesurat.com", external: false },
-    { icon: MapPin, label: "Factory", value: "GIDC Pandesara, Surat", sub: "Plot No. 124, Surat - 395021", href: "https://maps.google.com/?q=GIDC+Pandesara+Surat+395021", external: true }
+    {
+      icon: Phone,
+      label: 'Call Directly',
+      value: '+91 99046 30621',
+      sub: 'Bulk Sales & Jobwork Desk',
+      href: 'tel:+919904630621',
+      external: false,
+    },
+    {
+      icon: Mail,
+      label: 'Official Email',
+      value: 'sales@dmlacesurat.com',
+      sub: 'Catalogs & Business Correspondence',
+      href: 'mailto:sales@dmlacesurat.com',
+      external: false,
+    },
+    {
+      icon: MapPin,
+      label: 'Factory Location',
+      value: 'GIDC Pandesara, Surat',
+      sub: 'Plot No. 124, Surat - 395021, Gujarat',
+      href: 'https://maps.google.com/?q=GIDC+Pandesara+Surat+395021',
+      external: true,
+    },
   ];
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const message = `Name: ${formData.name}\nCompany: ${formData.company}\nMessage: ${formData.message}`;
+    const message = `Name: ${formData.name}\nCompany: ${formData.company || 'N/A'}\nInterest: ${formData.category}\nMessage: ${formData.message}`;
     const waUrl = `https://wa.me/919904630621?text=${encodeURIComponent(message)}`;
     window.open(waUrl, '_blank');
     setSubmitted(true);
-    setFormData({ name: '', company: '', message: '' });
+    setFormData({
+      name: '',
+      company: '',
+      category: 'Bridal Zari Borders',
+      message: '',
+    });
   };
 
   return (
     <>
       <Helmet>
-        <title>Contact DM Lace Surat | Factory Location & Bulk Enquiries</title>
-        <meta name="description" content="Get in touch with DM Lace Surat for bulk orders and jobwork. Visit our factory in GIDC Pandesara or contact us directly." />
+        <title>Contact DM Lace Surat | Factory Location &amp; Bulk Enquiries</title>
+        <meta
+          name="description"
+          content="Get in touch with DM Lace Surat for bulk orders and jobwork. Visit our factory in GIDC Pandesara or contact us directly."
+        />
       </Helmet>
 
-      <div className="text-white pt-24 md:pt-32 pb-20 selection:bg-[#D4AF37] selection:text-black font-sans overflow-hidden relative z-10">
-        <div className="max-w-6xl mx-auto px-6">
-          <section className="mb-14 md:mb-18 text-center">
-            <div className="flex items-center justify-center gap-3 mb-5">
-              <div className="w-10 h-[1px] bg-[#D4AF37]" />
-              <span className="text-[#E5C76B] text-xs font-bold uppercase tracking-[0.3em]">Get In Touch</span>
-              <div className="w-10 h-[1px] bg-[#D4AF37]" />
-            </div>
-
-            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 text-[#F8F5EE]">
-              Contact <span className="text-gold-gradient italic font-serif">Us</span>
-            </h1>
-
-            <p className="text-gray-300 text-base max-w-xl mx-auto">
-              Have a question or need a bulk quote? Reach our Surat manufacturing unit directly.
+      <div className="bg-[#FAF7F2] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">
+        <div className="max-w-6xl mx-auto">
+          {/* Header */}
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B68932] mb-2">
+              Factory Desk
             </p>
-          </section>
+            <h1 className="text-3xl sm:text-5xl font-bold text-[#181311]">
+              Get in <span className="font-serif italic text-[#B68932]">Touch</span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#5E544C] mt-2.5">
+              Need sample swatches, custom punching, or bulk wholesale pricing? Reach our Surat factory directly.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
-            {/* Contact Info */}
-            <div className="space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Info Cards */}
+            <div className="lg:col-span-5 space-y-4">
               {contactInfo.map((item, i) => (
                 <a
                   key={i}
                   href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noreferrer" : undefined}
-                  className="block p-6 bg-[#110F14] rounded-2xl border border-[#D4AF37]/20 hover:border-[#D4AF37] transition-all group shadow-lg"
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noreferrer' : undefined}
+                  className="block atelier-card rounded-2xl p-5 hover:border-[#B68932] transition-all group"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-[#D4AF37]/15 rounded-xl flex items-center justify-center group-hover:bg-[#D4AF37]/25 transition-colors">
-                      <item.icon className="text-[#E5C76B]" size={20} />
+                    <div className="w-11 h-11 rounded-xl bg-[#F3ECE1] text-[#B68932] flex items-center justify-center shrink-0 group-hover:bg-[#181311] group-hover:text-white transition-colors">
+                      <item.icon size={19} />
                     </div>
                     <div>
-                      <p className="text-[#E5C76B] text-xs font-bold uppercase tracking-wider mb-1">{item.label}</p>
-                      <p className="text-white text-lg font-bold">{item.value}</p>
-                      <p className="text-gray-400 text-xs mt-1">{item.sub}</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#B68932]">
+                        {item.label}
+                      </p>
+                      <p className="text-base font-bold text-[#181311] mt-0.5">{item.value}</p>
+                      <p className="text-xs text-[#5E544C] mt-0.5">{item.sub}</p>
                     </div>
                   </div>
                 </a>
@@ -74,87 +107,99 @@ const Contact = () => {
                 href="https://wa.me/919904630621"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-3 bg-green-600/15 border border-green-500/45 text-green-400 py-4 rounded-2xl font-bold text-sm uppercase tracking-wider hover:bg-green-600 hover:text-white transition-all duration-300"
+                className="flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white py-4 px-6 rounded-2xl font-bold text-sm shadow-md transition-all"
               >
-                <MessageCircle size={20} />
-                Chat on WhatsApp
-                <ArrowRight className="w-4 h-4" />
+                <MessageCircle size={18} />
+                <span>Chat Directly on WhatsApp</span>
+                <ArrowRight size={16} />
               </a>
-
-              <div className="p-6 bg-[#110F14] rounded-2xl border border-white/10">
-                <p className="text-[#E5C76B] text-xs font-bold uppercase tracking-wider mb-2">Factory Address</p>
-                <p className="text-gray-300 text-sm leading-relaxed">
-                  Plot No. 124, GIDC Industrial Estate,<br />
-                  Pandesara, Surat - 395021<br />
-                  <span className="text-[#D4AF37] font-semibold">Gujarat, India</span>
-                </p>
-              </div>
             </div>
 
-            {/* Enquiry Form */}
-            <div className="bg-[#110F14] p-8 md:p-10 rounded-2xl border border-[#D4AF37]/25 shadow-2xl">
-              <h2 className="text-2xl font-black uppercase tracking-tight mb-7 text-white">
-                Send <span className="text-gold-gradient">Enquiry</span>
+            {/* Right Bulk Enquiry Form */}
+            <div className="lg:col-span-7 atelier-card rounded-3xl p-6 sm:p-10">
+              <h2 className="text-2xl font-bold text-[#181311] mb-1">
+                Send a <span className="font-serif italic text-[#B68932]">Bulk Enquiry</span>
               </h2>
+              <p className="text-xs text-[#5E544C] mb-6">
+                Fill in your details below and we will open WhatsApp with your prepared order note.
+              </p>
 
               {submitted && (
-                <div className="mb-6 p-4 rounded-xl bg-green-500/15 border border-green-500/40 text-green-300 text-xs font-semibold flex items-center gap-2">
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
                   <CheckCircle2 size={16} />
-                  <span>Enquiry prepared in WhatsApp! Our team will respond shortly.</span>
+                  <span>Enquiry prepared in WhatsApp! Our Surat team will reply shortly.</span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-5">
-                  <div className="border-b border-white/15 focus-within:border-[#D4AF37] transition-all pb-3">
-                    <label className="text-[11px] uppercase tracking-wider text-gray-300 block mb-2 font-bold">Your Name</label>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                      Your Name
+                    </label>
                     <input
                       type="text"
+                      required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="bg-transparent w-full outline-none text-white placeholder:text-gray-500"
                       placeholder="Enter your name"
-                      required
+                      className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none"
                     />
                   </div>
-
-                  <div className="border-b border-white/15 focus-within:border-[#D4AF37] transition-all pb-3">
-                    <label className="text-[11px] uppercase tracking-wider text-gray-300 block mb-2 font-bold">Company / Brand</label>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                      Company / Boutique Name
+                    </label>
                     <input
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="bg-transparent w-full outline-none text-white placeholder:text-gray-500"
                       placeholder="Your brand name"
-                    />
-                  </div>
-
-                  <div className="border-b border-white/15 focus-within:border-[#D4AF37] transition-all pb-3">
-                    <label className="text-[11px] uppercase tracking-wider text-gray-300 block mb-2 font-bold">Message</label>
-                    <textarea
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      rows={3}
-                      className="bg-transparent w-full outline-none text-white placeholder:text-gray-500 resize-none"
-                      placeholder="Tell us about your requirements..."
-                      required
+                      className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none"
                     />
                   </div>
                 </div>
 
+                <div>
+                  <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                    Lace Category
+                  </label>
+                  <select
+                    value={formData.category}
+                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                    className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none"
+                  >
+                    <option value="Bridal Zari Borders">Bridal Zari Borders</option>
+                    <option value="Cotton Schiffli Lace">Cotton Schiffli Lace</option>
+                    <option value="Sequence & Shimmer Trims">Sequence &amp; Shimmer Trims</option>
+                    <option value="Gota Patti">Gota Patti</option>
+                    <option value="Custom Punching / Jobwork">Custom Punching / Jobwork</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#181311] mb-1.5">
+                    Order Requirements / Message
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Mention design codes, quantity (meters/rolls), or custom colors..."
+                    className="w-full bg-[#FAF7F2] border border-[#E5DAC8] focus:border-[#B68932] rounded-xl px-4 py-3 text-sm text-[#181311] outline-none resize-none"
+                  />
+                </div>
+
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] to-[#E5C76B] text-black font-bold text-sm uppercase tracking-widest py-4 rounded-full hover:opacity-90 transition-all shadow-lg"
+                  className="w-full flex items-center justify-center gap-2.5 bg-[#181311] hover:bg-[#B68932] text-white font-bold text-sm py-3.5 rounded-full transition-colors shadow-md"
                 >
-                  <Send className="w-4 h-4" />
-                  Submit Enquiry
+                  <Send size={16} />
+                  <span>Send Enquiry via WhatsApp</span>
                 </button>
               </form>
             </div>
-          </div>
-
-          <div className="mt-16 pt-10 border-t border-white/10 text-center">
-            <p className="text-gray-400 text-sm">Based in Surat, Gujarat • Shipping All Over India</p>
           </div>
         </div>
       </div>

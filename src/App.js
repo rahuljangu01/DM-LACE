@@ -1,30 +1,26 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { HelmetProvider, Helmet } from 'react-helmet-async'; // SEO
-import { Analytics } from '@vercel/analytics/react'; // Vercel Analytics
-import { SpeedInsights } from "@vercel/speed-insights/react"; // Speed Insights
-import ReactGA from 'react-ga4'; // Google Analytics
+import { HelmetProvider, Helmet } from 'react-helmet-async';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
+import ReactGA from 'react-ga4';
 
-// Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BrandingBadge from './components/BrandingBadge';
 
-// Pages
 import Home from './pages/Home';
 import Designs from './pages/Designs';
 import About from './pages/About';
 import Contact from './pages/Contact';
 
-// 1. INITIALIZE GOOGLE ANALYTICS (Aapki ID)
 try {
-  ReactGA.initialize("G-65LG9VVWHB");
+  ReactGA.initialize('G-65LG9VVWHB');
 } catch (e) {
   // Ignore GA init errors in restricted environments
 }
 
-// 2. SCROLL TO TOP UTILITY
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -33,22 +29,14 @@ const ScrollToTop = () => {
   return null;
 };
 
-// 3. CONDITIONAL FOOTER LOGIC (Home me already 3-col footer embedded hai)
-const ConditionalFooter = () => {
-  const location = useLocation();
-  const showFooterPaths = ['/designs', '/about', '/contact'];
-  return showFooterPaths.includes(location.pathname) ? <Footer /> : null;
-};
-
-// 4. MAIN CONTENT WRAPPER
 function AppContent() {
   const location = useLocation();
 
   useEffect(() => {
     try {
-      ReactGA.send({ 
-        hitType: "pageview", 
-        page: location.pathname + location.search 
+      ReactGA.send({
+        hitType: 'pageview',
+        page: location.pathname + location.search,
       });
     } catch (e) {
       // Ignore GA tracking errors
@@ -56,104 +44,91 @@ function AppContent() {
   }, [location]);
 
   return (
-    <div className="bg-[#070609] min-h-screen font-sans selection:bg-[#D4AF37] selection:text-black bg-grain relative">
-      
-      {/* Global SEO Meta Tags */}
+    <div className="bg-[#FAF7F2] text-[#181311] min-h-screen flex flex-col font-sans selection:bg-[#C5A059] selection:text-white relative">
       <Helmet>
-        <title>DM Lace Surat | Premium Lace Manufacturer & Bulk Supplier</title>
-        <meta name="description" content="DM Lace Surat: Leading manufacturer of Zari borders, Cotton laces, and Designer trims since 2021. High-quality jobwork and wholesale supply in Surat." />
-        <meta name="keywords" content="Lace manufacturer Surat, Zari border wholesale, Cotton lace factory, DM Lace, Jobwork Surat" />
+        <title>DM Lace Surat | Premium Lace Manufacturer &amp; Wholesale Supplier</title>
+        <meta
+          name="description"
+          content="DM Lace Surat: Leading manufacturer of Zari borders, Cotton laces, and Designer trims since 2021. High-quality jobwork and wholesale supply in Surat."
+        />
+        <meta
+          name="keywords"
+          content="Lace manufacturer Surat, Zari border wholesale, Cotton lace factory, DM Lace, Jobwork Surat"
+        />
       </Helmet>
 
-      {/* Tracking Tools */}
       <Analytics />
       <SpeedInsights />
 
       <ScrollToTop />
       <Navbar />
-      
-      <main>
+
+      <main className="flex-1">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
-            <Route 
-              path="/" 
+            <Route
+              path="/"
               element={
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
                 >
                   <Home />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="/designs" 
+            <Route
+              path="/designs"
               element={
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
                 >
                   <Designs />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="/about" 
+            <Route
+              path="/about"
               element={
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
                 >
                   <About />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="/contact" 
+            <Route
+              path="/contact"
               element={
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
                 >
                   <Contact />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="*" 
-              element={
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <Home />
-                </motion.div>
-              } 
-            />
+            <Route path="*" element={<Home />} />
           </Routes>
         </AnimatePresence>
       </main>
 
-      <ConditionalFooter />
-      
-      {/* Your Agency/Portfolio Badge */}
+      <Footer />
       <BrandingBadge />
-      
     </div>
   );
 }
 
-// 5. ROOT APP COMPONENT WITH PROVIDERS
 function App() {
   return (
     <HelmetProvider>
